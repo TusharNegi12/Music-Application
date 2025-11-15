@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+  <meta charset="UTF-8">
+  <title layout:title-pattern="$CONTENT_TITLE – Music App">Music App</title>
+
+  <link th:href="@{/webjars/bootstrap/5.3.7/css/bootstrap.min.css}" rel="stylesheet"/>
+  <link th:href="@{/css/app.css}" rel="stylesheet"/>
+  <script th:src="@{/webjars/bootstrap/5.3.7/js/bootstrap.bundle.min.js}" defer></script>
+</head>
+<body>
+  <header class="bg-primary text-white p-3">Music Library</header>
+
+  <div layout:fragment="content" class="container my-4">
+    <!-- Default content (optional) -->
+  </div>
+
+  <footer class="text-center p-2">&copy; 2025 Music App</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Song List</title>
+</head>
+<body>
+  <div layout:fragment="content">
+    <a th:href="@{/songs/add}" class="btn btn-success mb-3">Add Song</a>
+    <table class="table table-bordered">
+      <thead>
+        <tr><th>Title</th><th>Artist</th><th>Play</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="song : ${songs}">
+          <td th:text="${song.title}">Title</td>
+          <td th:text="${song.artist}">Artist</td>
+          <td>
+            <audio controls>
+              <source th:src="@{'/audio/' + ${song.filePath}}" type="audio/mpeg"/>
+            </audio>
+          </td>
+          <td>
+            <a th:href="@{'/songs/edit/' + ${song.id}}" class="btn btn-sm btn-secondary">Edit</a>
+            <a th:href="@{'/songs/delete/' + ${song.id}}" class="btn btn-sm btn-danger">Delete</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

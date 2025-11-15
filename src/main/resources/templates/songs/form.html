@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Song Form</title>
+</head>
+<body>
+  <div layout:fragment="content">
+    <form th:action="@{/songs/save}" th:object="${song}"
+          method="post" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label>Title</label>
+        <input type="text" th:field="*{title}" class="form-control"/>
+      </div>
+      <div class="mb-3">
+        <label>Artist</label>
+        <input type="text" th:field="*{artist}" class="form-control"/>
+      </div>
+      <div class="mb-3">
+        <label>Audio</label>
+        <input type="file" name="audio" class="form-control"/>
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a th:href="@{/songs}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>
